@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+    <div>
+        <h1 class="page-title">Admin Dashboard</h1>
+        <p>Welcome back, <strong>{{ user.username }}</strong> 👋</p>
+    </div>
+</div>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Students</h3>
+        <div class="number">Students</div>
+        <br>
+        <a href="{% url 'student_list' %}" class="btn">
+            Manage Students
+        </a>
+    </div>
+
+    <div class="card">
+        <h3>Teachers</h3>
+        <div class="number">Teachers</div>
+        <br>
+        <a href="{% url 'teacher_list' %}" class="btn">
+            Manage Teachers
+        </a>
+    </div>
+
+    <div class="card">
+        <h3>Courses</h3>
+        <div class="number">Courses</div>
+        <br>
+        <a href="{% url 'course_list' %}" class="btn">
+            Manage Courses
+        </a>
+    </div>
+
+    <div class="card">
+        <h3>Subjects</h3>
+        <div class="number">Subjects</div>
+        <br>
+        <a href="{% url 'subject_list' %}" class="btn">
+            Manage Subjects
+        </a>
+    </div>
+
+    <div class="card">
+        <h3>Attendance</h3>
+        <div class="number">Attendance</div>
+        <br>
+        <a href="{% url 'attendance_list' %}" class="btn">
+            Manage Attendance
+        </a>
+    </div>
+
+    <div class="card">
+        <h3>Results</h3>
+        <div class="number">Results</div>
+        <br>
+        <a href="{% url 'result_list' %}" class="btn">
+            Manage Results
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

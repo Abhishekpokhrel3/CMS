@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Student</title>
+</head>
+<body>
+
+<h1>Add Student</h1>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <label>Name:</label>
+    <input type="text" name="name" required>
+
+    <br><br>
+
+    <label>Email:</label>
+    <input type="email" name="email" required>
+
+    <br><br>
+
+    <label>Phone:</label>
+    <input type="text" name="phone" required>
+
+    <br><br>
+
+    <label>Address:</label>
+    <input type="text" name="address" required>
+
+    <br><br>
+
+    <label>Semester:</label>
+    <input type="number" name="semester" min="1" max="8" required>
+
+    <br><br>
+
+    <label>Faculty:</label>
+    <input type="text" name="faculty" required>
+
+    <br><br>
+
+    <button type="submit">
+        Save Student
+    </button>
+
+</form>
+
+<br>
+
+<a href="{% url 'student_list' %}">
+    Back to Students
+</a>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>
+        {% if student %}
+            Edit Student
+        {% else %}
+            Add Student
+        {% endif %}
+    </title>
+</head>
+
+<body>
+
+{% if student %}
+    <h1>Edit Student</h1>
+{% else %}
+    <h1>Add Student</h1>
+{% endif %}
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <label>Name:</label>
+    <input
+        type="text"
+        name="name"
+        value="{{ student.name|default:'' }}"
+        required
+    >
+
+    <br><br>
+
+    <label>Email:</label>
+    <input
+        type="email"
+        name="email"
+        value="{{ student.email|default:'' }}"
+        required
+    >
+
+    <br><br>
+
+    <label>Phone:</label>
+    <input
+        type="text"
+        name="phone"
+        value="{{ student.phone|default:'' }}"
+        required
+    >
+
+    <br><br>
+
+    <label>Address:</label>
+    <input
+        type="text"
+        name="address"
+        value="{{ student.address|default:'' }}"
+        required
+    >
+
+    <br><br>
+
+    <label>Semester:</label>
+    <input
+        type="number"
+        name="semester"
+        value="{{ student.semester|default:'' }}"
+        min="1"
+        max="8"
+        required
+    >
+
+    <br><br>
+
+    <label>Faculty:</label>
+    <input
+        type="text"
+        name="faculty"
+        value="{{ student.faculty|default:'' }}"
+        required
+    >
+
+    <br><br>
+
+    <button type="submit">
+        {% if student %}
+            Update Student
+        {% else %}
+            Save Student
+        {% endif %}
+    </button>
+
+</form>
+
+<br>
+
+<a href="{% url 'student_list' %}">
+    Back to Students
+</a>
+
+</body>
+</html>

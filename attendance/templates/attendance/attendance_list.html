@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance</title>
+</head>
+<body>
+
+<h1>Attendance</h1>
+
+<a href="{% url 'attendance_create' %}">Add Attendance</a>
+&nbsp; | &nbsp;
+<a href="{% url 'student_list' %}">Students</a>
+
+<hr>
+
+{% for attendance in attendances %}
+
+    <h3>{{ attendance.student.name }}</h3>
+
+    <p><strong>Date:</strong> {{ attendance.date }}</p>
+
+    <p><strong>Status:</strong> {{ attendance.status }}</p>
+
+    <a href="{% url 'attendance_delete' attendance.id %}">
+        Delete
+    </a>
+
+    <hr>
+
+{% empty %}
+
+    <p>No attendance records found.</p>
+
+{% endfor %}
+
+</body>
+</html>

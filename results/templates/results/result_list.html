@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Results</title>
+</head>
+<body>
+
+<h1>Results</h1>
+
+<a href="{% url 'result_create' %}">Add Result</a>
+&nbsp; | &nbsp;
+<a href="{% url 'student_list' %}">Students</a>
+
+<hr>
+
+{% for result in results %}
+
+    <h3>{{ result.student.name }}</h3>
+
+    <p>
+        <strong>Subject:</strong>
+        {{ result.subject.name }}
+    </p>
+
+    <p>
+        <strong>Marks:</strong>
+        {{ result.marks }}
+    </p>
+
+    <p>
+        <strong>Exam:</strong>
+        {{ result.exam }}
+    </p>
+
+    <a href="{% url 'result_delete' result.id %}">
+        Delete
+    </a>
+
+    <hr>
+
+{% empty %}
+
+    <p>No results found.</p>
+
+{% endfor %}
+
+</body>
+</html>

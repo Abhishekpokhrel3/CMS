@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Subjects</title>
+</head>
+<body>
+
+<h1>Subjects</h1>
+
+<a href="{% url 'subject_create' %}">Add Subject</a>
+<br><br>
+
+{% for subject in subjects %}
+    <h3>{{ subject.name }}</h3>
+
+    <p><strong>Credits:</strong> {{ subject.credits }}</p>
+
+<a href="{% url 'subject_edit' subject.id %}">Edit</a>
+&nbsp; | &nbsp;
+<a href="{% url 'subject_delete' subject.id %}">Delete</a>
+
+<hr>
+    <p>Course: {{ subject.course.name }}</p>
+    <p>Description: {{ subject.description }}</p>
+    <p>Credits: {{ subject.credits }}</p>
+
+    <hr>
+
+{% empty %}
+    <p>No subjects found.</p>
+{% endfor %}
+
+</body>
+</html>
